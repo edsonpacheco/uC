@@ -6,9 +6,9 @@ led_v = Pin(12, Pin.OUT)
 led_r = Pin(13, Pin.OUT)
 
 while True:
-    # MicroPython usa 16 bits (0-65535)
+    # 65536 degraus (0 a 65535)
     raw = sensor.read_u16()
-    temp = (raw / 65535.0) * 100.0
+    temp = (raw / 65536.0) * 100.0
     
     quente = temp > 40.0
     led_v.value(not quente)

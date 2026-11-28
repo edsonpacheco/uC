@@ -7,7 +7,7 @@ sensor = ADC(Pin(26))
 def gpio_callback(pin):
     # ADC read (0-65535) e conversão
     raw = sensor.read_u16()
-    voltage = raw * 3.3 / 65535
+    voltage = raw * 3.3 / 65536
     temp = voltage * 100.0
     print(f"ADC: {raw} | T: {temp:.1f} C")
     led.value(temp > 30.0)
